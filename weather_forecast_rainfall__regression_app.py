@@ -7,7 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/1W30Bi9jk6bc5CiJp2B2RwZ6wSUUu_sRi
 """
 
-!pip install -q pandas numpy matplotlib seaborn scikit-learn gradio
+#!pip install -q pandas numpy matplotlib seaborn scikit-learn gradio
 
 from google.colab import files
 import zipfile
