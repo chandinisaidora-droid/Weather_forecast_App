@@ -9,12 +9,12 @@ Original file is located at
 
 #!pip install -q pandas numpy matplotlib seaborn scikit-learn gradio
 
-from google.colab import files
+#from google.colab import file
 import zipfile
 import os
 import glob
 
-uploaded = files.upload()
+#uploaded = files.upload()
 
 for filename in uploaded.keys():
     if filename.lower().endswith(".zip"):
