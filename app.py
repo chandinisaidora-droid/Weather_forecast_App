@@ -404,7 +404,7 @@ if search_clicked:
                     nb_model.predict(model_input)[0]
                 )
 
-                rain_probabilities = nb_model.predict_proba(model_input)[0]
+                rain_probabilities = nb_model.predict_proba(model_input)[0][1]*100
                 rain_class_index = list(nb_model.classes_).index(1)
                 rain_probability = float(
                     rain_probabilities[rain_class_index] * 100
