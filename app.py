@@ -475,9 +475,9 @@ if search_clicked:
                     "Rain Classification",
                     "🌧️ Rain" if rain_prediction == 1 else "☀️ No Rain",
                 )
-                result3.metric(
-                    "Estimated Rain Probability",
-                    f"{rain_probability:.1f}%",
+                results3.metric(
+                    "ML Model Probability (Not Actual Forecast)",
+                    f"{rain_probability:.1f}%"
                 )
 
                 st.caption(
@@ -494,6 +494,12 @@ if search_clicked:
                 st.divider()
 
                 st.header("Next 24 Hours Weather Forecast")
+                max_rain_probability = hourly_forecast["Rain Probability (%)"].max()
+
+                st.metric(
+                    "Highest Rain Probability in Next 24 Hours (API)",
+                    f"{max_rain_probability:.0f}%"
+                )
                 
                 st.subheader("Hourly Temperature")
                 st.line_chart(
