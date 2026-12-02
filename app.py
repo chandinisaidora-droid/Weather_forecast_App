@@ -475,7 +475,7 @@ if search_clicked:
                     "Rain Classification",
                     "🌧️ Rain" if rain_prediction == 1 else "☀️ No Rain",
                 )
-                results3.metric(
+                result3.metric(
                     "ML Model Probability (Not Actual Forecast)",
                     f"{rain_probability:.1f}%"
                 )
