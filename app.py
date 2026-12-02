@@ -94,6 +94,40 @@ def get_current_weather(latitude, longitude):
     if "current" not in result:
         raise ValueError("Current weather data was not returned.")
     return result["current"]
+    
+@st.cache_data(ttl=900)
+def get_24_hour_forecast(latitude, longitude):
+
+    result = api_get_json(
+        "https://api.open-meteo.com/v1/forecast",
+        {
+            "latitude": latitude,
+            "longitude": longitude,
+            "hourly": (
+                "temperature_2m,"
+                "precipitation_probability,"
+                "relative_humidity_2m,"
+                "wind_speed_10m"
+            ),
+            "forecast_hours": 24,
+            "timezone": "auto",
+            "wind_speed_unit": "kmh"
+        }
+    )
+
+    hourly = result["hourly"]
+
+    forecast_df = pd.DataFrame({
+        "Time": pd.to_datetime(hourly["time"]),
+        "Temperature (°C)": hourly["temperature_2m"],
+        "Rain Probability (%)": hourly[
+            "precipitation_probability"
+        ],
+        "Humidity (%)": hourly["relative_humidity_2m"],
+        "Wind Speed (km/h)": hourly["wind_speed_10m"]
+    })
+
+    return forecast_df    
 
 
 # ---------------------------------------------------------
@@ -373,6 +407,10 @@ if search_clicked:
                         latitude,
                         longitude,
                     )
+                    hourly_forecast = get_24_hour_forecast(
+                        latitude,
+                        longitude
+                    )
 
                 humidity_percent = float(
                     current_weather["relative_humidity_2m"]
@@ -452,6 +490,31 @@ if search_clicked:
                     "with historical Kaggle data. They are not an official "
                     "future weather forecast. The Naive Bayes probability is "
                     "not guaranteed to be calibrated."
+                )
+                st.divider()
+
+                st.header("Next 24 Hours Weather Forecast")
+                
+                st.subheader("Hourly Temperature")
+                st.line_chart(
+                    hourly_forecast.set_index("Time")[
+                        "Temperature (°C)"
+                    ]
+                )
+                
+                st.subheader("Rain Probability")
+                st.bar_chart(
+                    hourly_forecast.set_index("Time")[
+                        "Rain Probability (%)"
+                    ]
+                )
+                
+                st.subheader("Hourly Weather Details")
+                
+                st.dataframe(
+                    hourly_forecast,
+                    use_container_width=True,
+                    hide_index=True
                 )
 
         except Exception as error:
